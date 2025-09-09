@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Game</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 2rem; }
+    h1 { color: #4f46e5; }
+    .grid { display: grid; grid-template-columns: repeat(4, 80px); gap: 10px; justify-content: center; }
+    .card { width: 80px; height: 80px; background: #4f46e5; color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; cursor: pointer; border-radius: 8px; }
+    .matched { background: #22c55e !important; cursor: default; }
+  </style>
+</head>
+<body>
+  <h1>Memory Game</h1>
+  <div class="grid" id="grid"></div>
+  <h3 id="status"></h3>
+  <a href="index.html">⬅ Back</a>
+
+  <script>
+    const emojis = ["🍎","🍌","🍇","🍊","🍉","🍒","🍍","🥭"];
+    let cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+    const grid = document.getElementById("grid");
+    let first = null, second = null, lock = false, matches = 0;
+
+    cards.forEach((emoji, i) => {
+      const div = document.createElement("div");
+      div.classList.add("card");
+      div.textContent = "?";
+      div.dataset.value = emoji;
+      div.onclick = () => flip(div);
+      grid.appendChild(div);
+    });
+
+    function flip(card) {
+      if (lock || card.classList.contains("matched") || card === first) return;
+      card.textContent = card.dataset.value;
+      if (!first) {
+        first = card;
+      } else {
+        second = card;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      lock = true;
+      if (first.dataset.value === second.dataset.value) {
+        first.classList.add("matched");
+        second.classList.add("matched");
+        matches++;
+        if (matches === emojis.length) {
+          document.getElementById("status").textContent = "🎉 You Win!";
+        }
+        resetTurn();
+      } else {
+        setTimeout(() => {
+          first.textContent = "?";
+          second.textContent = "?";
+          resetTurn();
+        }, 800);
+      }
+    }
+
+    function resetTurn() {
+      [first, second] = [null, null];
+      lock = false;
+    }
+  </script>
+</body>
+</html>

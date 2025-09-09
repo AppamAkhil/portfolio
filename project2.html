@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 2rem; }
+    h1 { color: #4f46e5; }
+    .balance { font-size: 1.5rem; margin: 1rem 0; }
+    input, select, button { padding: 0.5rem; margin: 0.5rem; }
+    ul { list-style: none; padding: 0; max-width: 400px; margin: auto; }
+    li { padding: 0.5rem; margin: 0.5rem 0; border-radius: 6px; }
+    .income { background: #d1fae5; }
+    .expense { background: #fee2e2; }
+  </style>
+</head>
+<body>
+  <h1>Expense Tracker</h1>
+  <div class="balance">Balance: ₹<span id="balance">0</span></div>
+
+  <input type="text" id="desc" placeholder="Description">
+  <input type="number" id="amount" placeholder="Amount">
+  <select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+  <button onclick="addTransaction()">Add</button>
+
+  <ul id="list"></ul>
+
+  <a href="index.html">⬅ Back</a>
+
+  <script>
+    let balance = 0;
+    function addTransaction() {
+      const desc = document.getElementById("desc").value;
+      const amount = parseInt(document.getElementById("amount").value);
+      const type = document.getElementById("type").value;
+
+      if (!desc || isNaN(amount)) return;
+
+      const li = document.createElement("li");
+      li.textContent = `${desc} - ₹${amount}`;
+      
+      if (type === "income") {
+        li.classList.add("income");
+        balance += amount;
+      } else {
+        li.classList.add("expense");
+        balance -= amount;
+      }
+
+      document.getElementById("list").appendChild(li);
+      document.getElementById("balance").textContent = balance;
+      
+      document.getElementById("desc").value = "";
+      document.getElementById("amount").value = "";
+    }
+  </script>
+</body>
+</html>
